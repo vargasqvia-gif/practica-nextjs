@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+#  Dashboard de Next.js
 
-## Getting Started
+Este repositorio documenta el progreso de la práctica evolutiva siguiendo la guía **"Next.js - Learn Next.js"**.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+ ## Capítulo 1: Estructura y App Router
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Esta fase estableció la arquitectura básica del proyecto, enfocándose en el sistema de enrutamiento moderno de Next.js.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 1. Enrutamiento y Convenciones
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+El **App Router** utiliza la estructura de carpetas (`app/`) para definir las rutas URL: 
 
-## Learn More
+| Archivo | Función |
+| :--- | :--- |
+| **`app/layout.tsx`** | Define el **Layout Raíz** (`<html>`, `<body>`). Es obligatorio y compartido por toda la aplicación. |
+| **`app/page.tsx`** | Define el contenido visible de la **Ruta Raíz** (`/`). |
+| **`app/dashboard/page.tsx`** | Define el contenido visible de la ruta `/dashboard`. |
 
-To learn more about Next.js, take a look at the following resources:
+### 2. Renderizado del Lado del Servidor
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+* **Server Components (RSC):** Por defecto, todos los componentes en `app/` son **Server Components**. Se ejecutan en el servidor, lo cual mejora el **rendimiento** y la **seguridad**.
+* **Layouts:** El archivo `layout.tsx` también define la interfaz de usuario que se mantiene **persistente** entre las navegaciones (ej., la barra lateral).
+* **Metadatos:** Se exporta la constante `metadata` en el `layout.tsx` para optimizar el **SEO** (título, descripción, etc.).
